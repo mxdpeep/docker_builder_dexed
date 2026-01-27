@@ -13,11 +13,18 @@ function yes_or_no () {
   done
 }
 
-docker build -t dexed-builder .
+docker build -t dexed-builder . || exit 1
+TMP_NAME="plugin-builder-$RANDOM"
+docker create --name "$TMP_NAME" dexed-builder
 
 rm -rf ./Release
-docker create --name dexed-tmp dexed-builder
-docker cp dexed-tmp:/app/build/Source/Dexed_artefacts/Release ./Release
-docker rm dexed-tmp
+if docker cp "$TMP_NAME":/app/build/Source/Dexed_artefacts/Release ./Release; then
+    echo "Build artifacts copied successfully."
+else
+    echo "Error: Failed to copy artifacts!"
+    docker rm -f "$TMP_NAME"
+    exit 1
+fi
 
+docker rm -f "$TMP_NAME"
 yes_or_no "Remove the builder image?" && docker rmi dexed-builder
