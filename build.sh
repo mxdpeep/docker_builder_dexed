@@ -14,6 +14,7 @@ function yes_or_no () {
 }
 
 docker build -t dexed-builder . || exit 1
+
 TMP_NAME="plugin-builder-$RANDOM"
 docker create --name "$TMP_NAME" dexed-builder
 
