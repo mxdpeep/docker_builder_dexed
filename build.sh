@@ -19,7 +19,7 @@ TMP_NAME="plugin-builder-$RANDOM"
 docker create --name "$TMP_NAME" dexed-builder
 
 rm -rf ./Release
-if docker cp "$TMP_NAME":/app/build/Source/Dexed_artefacts/Release ./Release; then
+if docker cp "$TMP_NAME":/app/build/source/Dexed_artefacts/Release ./Release; then
     echo "Build artifacts copied successfully."
 else
     echo "Error: Failed to copy artifacts!"
