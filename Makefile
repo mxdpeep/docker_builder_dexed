@@ -2,7 +2,7 @@
 
 IMAGE_NAME ?= dexed-builder
 
-all: build
+all: help
 
 build:
 	@chmod +x ./build.sh
@@ -19,7 +19,6 @@ clean:
 
 help:
 	@echo "Available targets:"
-	@echo "  make          - run build.sh (default)"
 	@echo "  make build    - run build.sh"
 	@echo "  make rebuild  - rebuild Docker image without cache and run build.sh"
 	@echo "  make clean    - remove Docker image and leftover temporary containers"
